@@ -1,0 +1,151 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### Books
+# @name Books_GET
+GET {{server}}/admin/Books
+Authorization: Basic {{username}}:{{password}}
+
+
+### Books
+# @name Books_POST
+POST {{server}}/admin/Books
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "16211615-10dd-4d02-9438-9d11a11bdd58",
+  "title": "title-16211615",
+  "genre": 1,
+  "publCountry": {
+    "code": "935"
+  },
+  "stock": 4,
+  "price_amount": 51.31,
+  "price_currency_code": "613",
+
+//  },
+  "isHardcover": false,
+  "author": {
+    "ID": "26701473-4d8d-4ab8-8339-a049399efece"
+  },
+  "createdAt": "2017-03-08T00:00:00.000Z",
+  "createdBy": "createdBy.9ngyn@example.com",
+  "modifiedAt": "2015-08-09T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.9ngyn@example.org"
+}
+
+
+### ------------------------------------------------------------------------
+# Create a new book with empty title, invalid author ID and invalid genre
+# @name Books_POST
+POST {{server}}/admin/Books
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "title": "demo book",
+  "author_ID": "ffdd2d3e-6604-427d-aca8-c08edafb0c71",
+  "genre": 2
+ 
+}
+
+### Books
+# @name Books_PATCH
+PATCH {{server}}/admin/Books/16211615-10dd-4d02-9438-9d11a11bdd58
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "16211615-10dd-4d02-9438-9d11a11bdd58",
+  "title": "title-16211615",
+  "genre": 1,
+  "publCountry": {
+    "code": "935"
+  },
+  "stock": 4,
+  "price": {
+    "amount": 51.31,
+    "currency": {
+      "code": "613"
+    }
+  },
+  "isHardcover": false,
+  "author": {
+    "ID": "26701473-4d8d-4ab8-8339-a049399efece"
+  },
+  "createdAt": "2017-03-08T00:00:00.000Z",
+  "createdBy": "createdBy.9ngyn@example.com",
+  "modifiedAt": "2015-08-09T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.9ngyn@example.org"
+}
+
+
+### Books
+# @name Books_DELETE
+DELETE {{server}}/admin/Books/16211615-10dd-4d02-9438-9d11a11bdd58
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Countries
+# @name Countries_GET
+GET {{server}}/admin/Countries
+Authorization: Basic {{username}}:{{password}}
+
+
+### Authors
+# @name Authors_GET
+GET {{server}}/admin/Authors
+Authorization: Basic {{username}}:{{password}}
+
+
+### Authors
+# @name Authors_POST
+POST {{server}}/admin/Authors
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "26701473-4d8d-4ab8-8339-a049399efece",
+  "name": "name-26701473",
+  "dateOfBirth": "2016-09-09",
+  "dateOfDeath": "2015-07-16",
+  "createdAt": "2022-07-10T00:00:00.000Z",
+  "createdBy": "createdBy.fwazl@example.net",
+  "modifiedAt": "2006-01-20T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.fwazl@example.org"
+}
+
+
+### Authors
+# @name Authors_PATCH
+PATCH {{server}}/admin/Authors/26701473-4d8d-4ab8-8339-a049399efece
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "26701473-4d8d-4ab8-8339-a049399efece",
+  "name": "name-26701473",
+  "dateOfBirth": "2016-09-09",
+  "dateOfDeath": "2015-07-16",
+  "createdAt": "2022-07-10T00:00:00.000Z",
+  "createdBy": "createdBy.fwazl@example.net",
+  "modifiedAt": "2006-01-20T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.fwazl@example.org"
+}
+
+
+### Authors
+# @name Authors_DELETE
+DELETE {{server}}/admin/Authors/26701473-4d8d-4ab8-8339-a049399efece
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Currencies
+# @name Currencies_GET
+GET {{server}}/admin/Currencies
+Authorization: Basic {{username}}:{{password}}
